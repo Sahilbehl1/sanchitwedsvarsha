@@ -889,7 +889,7 @@
                 </div>
             </div>
             <button type="button" class="date-tassel" aria-label="Pull the tassel to reveal the wedding date" aria-controls="tassel-date-panel" aria-expanded="false"><span aria-hidden="true"></span></button>
-            <span class="date-tassel-hint" aria-hidden="true">👇</span>
+            <span class="date-tassel-hint" aria-hidden="true"><i>✋</i><i>✊</i><b>Pull ↓</b></span>
             <span class="date-scroll-status" role="status" aria-live="polite"></span>
         </div>
 
@@ -1651,5 +1651,21 @@ door.play=()=>{if(started)return Promise.resolve();started=true;
  requestAnimationFrame(draw);cv.style.opacity=1;return Promise.resolve()};
 })();</script>
 <style>@media (min-width:900px) and (min-height:600px){#main-content{zoom:1.35}.vs-card,#play-overlay .open-invitation{zoom:1.25}#vs-stage>*{zoom:1.4}}</style>
+<style>
+#scratch-reveal-section .tassel-prompt{color:#6e1030;font-weight:700;font-size:.9rem}
+.date-tassel:before{width:4px;background:#8a5a12}
+.date-scroll:not(.is-open){margin-bottom:64px}
+.date-tassel span{width:24px;height:42px;background:repeating-linear-gradient(90deg,#4a0418 0 3px,#8e0f3a 3px 6px);border-top:8px solid #b07d1f;box-shadow:0 6px 14px rgba(74,4,24,.45)}
+.date-scroll:not(.is-open) .date-tassel:not(.is-dragging){animation:vs-tug 2.4s ease-in-out infinite}
+.date-tassel-hint{z-index:4;top:80px;right:-12px;width:72px;height:100px;font-size:46px;animation:vs-tug 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
+.date-tassel-hint i{position:absolute;left:0;width:100%;font-style:normal;animation:vs-open 2.4s step-end infinite}
+.date-tassel-hint i+i{animation-name:vs-fist}
+.date-tassel-hint b{position:absolute;top:60px;left:4px;width:64px;padding:8px 0;border-radius:20px;background:#6e1030;color:#fff;font:700 13px/1 sans-serif}
+#scratch-reveal-section:has(.date-scroll:not(.is-open)) .tassel-calendar{margin-top:96px}
+@keyframes vs-tug{0%,30%,100%{transform:translateY(0)}60%,75%{transform:translateY(26px)}}
+@keyframes vs-open{0%{opacity:1}30%{opacity:0}85%{opacity:1}}
+@keyframes vs-fist{0%{opacity:0}30%{opacity:1}85%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.date-scroll:not(.is-open) .date-tassel,.date-tassel-hint,.date-tassel-hint i{animation:none}.date-tassel-hint i+i{opacity:0}}
+</style>
 </body>
 </html>
