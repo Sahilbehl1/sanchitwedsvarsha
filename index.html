@@ -1088,7 +1088,7 @@
 <script>
 window.__LS_INVITE_EXPERIENCE__ = true;
 window.WEDDING_CONFIG = {"siteType": "ivory-bloom-wedding-invite", "theme": "ivory-bloom", "couple": {"partnerOne": "Sanchit", "partnerTwo": "Varsha", "connector": "&"}, "event": {"day": "21", "month": "April", "year": "2027", "venue": "Green Lounge, GT Karnal Road, Delhi", "city": "New Delhi", "startDate": "2027-04-21T10:00:00+05:30", "countdownDate": "2027-04-21T10:00:00+05:30", "dateDisplay": "21 April 2027"}, "copy": {"scratchRevealed": "21 April 2027", "hashtag": "#SanchitWedsVarshabeginning"}, "weddingDate": "2027-04-21", "calendar": {"google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sanchit%20%26%20Varsha%20Wedding&dates=20270421%2F20270422&location=Green%20Lounge%2C%20GT%20Karnal%20Road%2C%20Delhi"}, "events": [{"name": "Wedding \u2014 The Big Day", "date": "21 April 2027", "time": "10:00", "venue": "Green Lounge, GT Karnal Road, Delhi", "details": "10 AM", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Green+Lounge+GT+Karnal+Road+Delhi"}]};
-window.IVORY_GALLERY = [{"src": "photo1.png", "alt": "Sanchit and Varsha memory 1"}, {"src": "photo2.png", "alt": "Sanchit and Varsha memory 2"}, {"src": "photo3.png", "alt": "Sanchit and Varsha memory 3"},];
+window.IVORY_GALLERY = [{"src": "photo1.png", "alt": "Sanchit and Varsha memory 1"}, {"src": "photo2.png", "alt": "Sanchit and Varsha memory 2"}, {"src": "photo3.png", "alt": "Sanchit and Varsha memory 3"}];
 window.siteWeddingDate = window.WEDDING_CONFIG.event.countdownDate;
 window.siteWeddingDateDisplay = window.WEDDING_CONFIG.event.dateDisplay;
 window.siteWeddingVenue = window.WEDDING_CONFIG.event.venue;
@@ -1393,7 +1393,7 @@ function initReveal() {
     const playBtn = document.getElementById('ls-play-btn');
     const speedBtn = document.getElementById('ls-speed-btn');
     const speedMenu = document.getElementById('ls-speed-menu');
-    let playing = false, speed = 1, last = 0, rafId = null;
+    let playing = false, speed = 1, last = 0, rafId = null, carry = 0;
 
     function setPlaying(on) {
         playing = !!on;
@@ -1422,7 +1422,9 @@ function initReveal() {
             setPlaying(false);
             return;
         }
-        window.scrollBy(0, dt * 0.045 * speed);
+        carry += dt * 0.045 * speed;
+        const px = Math.floor(carry);
+        if (px) { carry -= px; window.scrollBy({ top: px, behavior: 'instant' }); }
         rafId = requestAnimationFrame(step);
     }
 
